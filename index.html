@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0a14" />
+  <title>RUNWAY: Fight to Funding</title>
+  <meta name="claude:search" content="A side-scrolling run-and-gun pixel action game about a startup founder fighting bugs, deadlines, rejection emails and competitors on the way to VC funding. An AI opponent called The Market studies the player's playstyle between waves and designs counter-attacks, and investor bosses end each funding stage. Dark arcade look with chunky pixel art and on-screen touch buttons. Similar to classic 8-bit run-and-gun shooters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="cv" width="480" height="270" aria-label="Game screen"></canvas>
+
+    <div id="hudBtns">
+      <button id="pauseBtn" class="mini" aria-label="Pause">❚❚</button>
+      <button id="brainBtn" class="mini hidden" aria-label="Show AI brain">🧠</button>
+    </div>
+
+    <div id="pad" class="hidden" aria-hidden="true">
+      <div class="cluster left">
+        <button class="pad-btn" data-k="left">◀</button>
+        <div class="stack"><button class="pad-btn sm" data-k="up">▲</button><button class="pad-btn sm" data-k="down">▼</button></div>
+        <button class="pad-btn" data-k="right">▶</button>
+      </div>
+      <div class="cluster right">
+        <button class="pad-btn dash" data-k="dash">DASH</button>
+        <button class="pad-btn jump" data-k="jump">JUMP</button>
+        <button class="pad-btn fire" data-k="fire">FIRE</button>
+      </div>
+    </div>
+
+    <section id="overlay" class="overlay"></section>
+    <aside id="brain" class="brain hidden"></aside>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

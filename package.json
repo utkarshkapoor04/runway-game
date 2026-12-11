@@ -1,0 +1,9 @@
+{
+  "name": "runway-fight-to-funding",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A run-and-gun game where a founder fights THE MARKET (an AI opponent powered by Claude) on the way to VC funding.",
+  "scripts": { "dev": "node dev-server.mjs", "test": "node tests/run-tests.mjs" },
+  "engines": { "node": ">=18" }
+}
