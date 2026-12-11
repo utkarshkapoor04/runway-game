@@ -18,18 +18,17 @@
     <div id="hudBtns">
       <button id="pauseBtn" class="mini" aria-label="Pause">❚❚</button>
       <button id="brainBtn" class="mini hidden" aria-label="Show AI brain">🧠</button>
+      <button id="fsBtn" class="mini touch-only" aria-label="Full screen">⛶</button>
     </div>
 
     <div id="pad" class="hidden" aria-hidden="true">
-      <div class="cluster left">
-        <button class="pad-btn" data-k="left">◀</button>
-        <div class="stack"><button class="pad-btn sm" data-k="up">▲</button><button class="pad-btn sm" data-k="down">▼</button></div>
-        <button class="pad-btn" data-k="right">▶</button>
+      <div class="stick-zone">
+        <div id="stick" class="stick"><div id="knob" class="knob"></div><span class="hint h-up">▲ aim</span><span class="hint h-down">▼ duck</span></div>
       </div>
-      <div class="cluster right">
-        <button class="pad-btn dash" data-k="dash">DASH</button>
-        <button class="pad-btn jump" data-k="jump">JUMP</button>
-        <button class="pad-btn fire" data-k="fire">FIRE</button>
+      <div class="actions">
+        <button class="act dash" data-code="ShiftLeft">DASH</button>
+        <button class="act jump" data-code="Space">JUMP</button>
+        <button class="act fire" data-code="KeyX">FIRE</button>
       </div>
     </div>
 
@@ -37,5 +36,6 @@
     <aside id="brain" class="brain hidden"></aside>
   </div>
   <script type="module" src="game.js"></script>
+  <script type="module" src="mobile.js"></script>
 </body>
 </html>
