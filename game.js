@@ -178,7 +178,7 @@ function launchWave() {
   G.texts.push({ x: W / 2, y: 90, s: `WAVE ${G.wave}`, t: 1.4, big: true, fixed: true });
   if (G.level === 1 && G.wave === 1 && !G.hinted) {
     G.hinted = true;
-    const hints = isTouch ? ['HOLD FIRE TO SHOOT', '▲ + FIRE AIMS AT FLYING EMAILS', 'TAP JUMP TWICE TO DOUBLE JUMP ONTO HIGH SHELVES']
+    const hints = isTouch ? ['SLIDE THE STICK TO RUN · HOLD FIRE TO SHOOT', 'PUSH THE STICK UP TO AIM AT FLYING EMAILS', 'TAP JUMP TWICE TO DOUBLE JUMP ONTO SHELVES']
       : ['HOLD X OR J TO SHOOT · SPACE TO JUMP', 'HOLD ↑ TO AIM AT FLYING EMAILS', 'PRESS SPACE TWICE TO DOUBLE JUMP ONTO SHELVES'];
     hints.forEach((h, i) => setTimeout(() => G?.texts.push({ x: W / 2, y: 120, s: h, t: 3, hint: true, fixed: true }), 1600 + i * 3200));
   }
@@ -985,7 +985,7 @@ function title() {
   const bodies = {
     road: `<div class="mini-road">${[1, 2, 3].map(l => `<div><span>${STAGE_ICON[l]}</span><b>${LEVELS[l].stage}</b><em>${LEVELS[l].place} · ${LEVELS[l].difficulty}</em><small>3 waves + ${BOSS_ICON[LEVELS[l].boss]} ${BOSSES[LEVELS[l].boss].name.replace('THE ', '')}</small></div>`).join('<i>➜</i>')}<i>➜</i><div><span>🦄</span><b>Term sheet</b><em>You win</em></div></div>
       <p class="muted small">3 months of runway (lives), 3 health each. Your score is your valuation 💸. After waves 1 and 3 you make a <b>founder decision</b> (hire, pivot, raise…) with real trade-offs.</p>`,
-    ctrl: (isTouch ? `<ul><li><b>◀ ▶</b> move · <b>▲</b> aim up · <b>▼</b> crouch (▼ + JUMP drops through a shelf)</li><li><b>JUMP</b> (hold = higher, tap again in the air = double jump) · hold <b>FIRE</b></li><li><b>DASH</b>: a quick burst you can't be hit during</li></ul>`
+    ctrl: (isTouch ? `<ul><li><b>Joystick (left thumb):</b> slide left/right to run, push up to aim at flying emails, pull down to duck</li><li><b>JUMP:</b> hold for higher, tap again in mid-air to double jump. Stick down + JUMP drops through a shelf</li><li><b>FIRE:</b> hold to shoot · <b>DASH:</b> a quick burst you can't be hit during</li><li><b>⛶</b> full screen · <b>❚❚</b> pause</li></ul>`
       : `<ul><li><span class="kbd">← →</span> move · <span class="kbd">↑</span> aim up · <span class="kbd">↓</span> crouch (<span class="kbd">↓</span>+<span class="kbd">Space</span> drops through)</li><li><span class="kbd">Space</span> jump (hold = higher, press again mid-air = double jump) · hold <span class="kbd">X</span>/<span class="kbd">J</span> fire</li><li><span class="kbd">Shift</span>/<span class="kbd">C</span> dash: can't be hit mid-dash</li><li><span class="kbd">P</span> pause · <span class="kbd">1 2 3</span> pick decisions</li></ul>`)
       + `<p class="muted small">🔥 <b>Burnout:</b> firing non-stop overheats you for 1.5s. Fire in bursts, dash through shots, duck under hard questions.</p>`,
     foes: `<ul class="cols"><li>🐛 <b>Bugs</b> walk & shoot</li><li>⏰ <b>Deadlines</b> rush you</li><li>✉️ <b>Rejection emails</b> dive from above</li><li>🏪 <b>Competitors</b> fire coupons from shelves</li><li>📜 <b>Compliance</b> snipes (watch the red line)</li><li>🕳️ <b>Scope creep</b> hides on the floor</li><li>🦍 <b>Copycat giants</b>: their wallet blocks shots, aim up or jump</li></ul>`,
