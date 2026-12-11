@@ -47,7 +47,36 @@ document.querySelectorAll('.act').forEach(btn => {
   btn.addEventListener('lostpointercapture', off);
 });
 
+/* ── Fit the game to the part of the screen you can actually see ──
+   Android Chrome sizes the page as if its address bar were hidden, so "full height" overflows.
+   We measure the visible area and size everything from that instead. */
+function fit() {
+  const vv = window.visualViewport;
+  const h = Math.round(vv ? vv.height : window.innerHeight), w = Math.round(vv ? vv.width : window.innerWidth);
+  document.documentElement.style.setProperty('--app-h', h + 'px');
+  document.documentElement.style.setProperty('--app-w', w + 'px');
+  if (window.scrollY || window.scrollX) window.scrollTo(0, 0);
+}
+fit();
+window.addEventListener('resize', fit);
+window.visualViewport?.addEventListener('resize', fit);
+window.addEventListener('orientationchange', () => setTimeout(fit, 250));
+document.addEventListener('fullscreenchange', () => setTimeout(fit, 100));
+
 /* ── Full screen + landscape lock (Android; iPhone ignores the lock) ── */
+const isPhone = matchMedia('(pointer: coarse)').matches;
+async function goFullscreen() {
+  try {
+    if (document.fullscreenElement) return;
+    const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req) return;
+    await req.call(el, { navigationUI: 'hide' });
+    await screen.orientation?.lock?.('landscape');
+  } catch { /* not supported or refused: the game still fits the visible area */ }
+}
+// On phones, starting a run switches to full screen automatically (no address bar, locked sideways on Android).
+document.addEventListener('click', e => { if (isPhone && e.target.closest?.('#start, #again, #go')) goFullscreen(); }, true);
+
 const fsBtn = document.getElementById('fsBtn');
 if (fsBtn) {
   const canFs = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
@@ -55,8 +84,7 @@ if (fsBtn) {
   fsBtn.addEventListener('click', async () => {
     try {
       if (document.fullscreenElement) { await document.exitFullscreen(); return; }
-      await (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement);
-      await screen.orientation?.lock?.('landscape');
+      await goFullscreen();
     } catch { /* not supported: fine */ }
   });
 }
